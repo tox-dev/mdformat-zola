@@ -12,6 +12,19 @@ tox -e dev
 
 This creates a `.tox/dev` virtual environment with all dependencies installed in editable mode.
 
+## Building a wheel without an SBOM
+
+Wheels include a software bill of materials (SBOM) by default. If your distribution cannot install
+[python-sbom](https://pypi.org/project/python-sbom/), set `PYTHON_SBOM_DISABLE=1` to skip generation. With
+`--no-isolation`, install [build](https://build.pypa.io/) and all the `build-system.requires` dependencies first,
+including [python-sbom-backend](https://pypi.org/project/python-sbom-backend/). The backend reads the switch.
+
+Run this command from the unpacked source distribution.
+
+```bash
+PYTHON_SBOM_DISABLE=1 python3 -m build --wheel --no-isolation
+```
+
 ## Running the checks
 
 Run the tests across the supported Python versions:
