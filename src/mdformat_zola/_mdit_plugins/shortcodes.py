@@ -41,7 +41,7 @@ def shortcode_plugin(md: MarkdownIt, formatter: Callable[[str], str | None]) -> 
 
 def _inline_rule(
     state: StateInline,
-    silent: bool,  # ruff:ignore[boolean-type-hint-positional-argument]  # markdown-it-py callback
+    silent: bool,  # ruff:ignore[boolean-annotated-positional-parameter]  # markdown-it-py callback
     *,
     formatter: Callable[[str], str | None],
 ) -> bool:
@@ -86,7 +86,7 @@ def _block_rule(
     state: StateBlock,
     start_line: int,
     end_line: int,
-    silent: bool,  # ruff:ignore[boolean-type-hint-positional-argument]  # markdown-it-py callback
+    silent: bool,  # ruff:ignore[boolean-annotated-positional-parameter]  # markdown-it-py callback
     *,
     formatter: Callable[[str], str | None],
 ) -> bool:

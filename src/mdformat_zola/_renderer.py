@@ -98,7 +98,7 @@ def render_fence(node: RenderTreeNode, context: RenderContext) -> str:
     if fmt_func := context.options.get("codeformatters", {}).get(lang):
         try:
             code_block = fmt_func(code_block, info)
-        except Exception:  # ruff:ignore[blind-except] - a formatter error must never crash mdformat
+        except Exception:  # ruff:ignore[catch-exception-or-base-exception] - a formatter error must never crash mdformat
             _LOGGER.warning("Failed formatting content of a %s code block", lang)
         else:
             if code_block and not code_block.endswith("\n"):
